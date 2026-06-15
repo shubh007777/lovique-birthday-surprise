@@ -1,0 +1,6 @@
+{
+  "name": "Elder Brother's Birthday Website",
+  "description": "A beautiful, emotional, happy, and heartwarming cinematic birthday experience made with love for Bhaiya.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

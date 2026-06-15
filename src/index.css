@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif-lux: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-serif-sub: "Cormorant Garamond", Georgia, serif;
+  --font-sans-lux: "Plus Jakarta Sans", "Inter", sans-serif;
+  
+  --color-gold-light: #fff3e3;
+  --color-gold-base: #ffb066;
+  --color-gold-dark: #ee7d22;
+  --color-gold-deep: #702e05;
+  --color-midnight-deep: #0e0a16;
+  --color-midnight-base: #181124;
+  --color-pink-accent: #ff9175;
+  --color-pink-glow: #ffdfd4;
+  --color-lantern-bright: #ffad5a;
+  --color-cream-soft: #fbf8f3;
+  --color-cream-border: #ebdcc9;
+}
+
+/* Base styles and aesthetic defaults */
+:root {
+  background-color: #0e0a16;
+  color: #f7f6f9;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans-lux);
+  background-color: #0e0a16;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Premium radial custom lights */
+.bg-radial-aurora {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 115, 60, 0.16) 0%, rgba(255, 173, 90, 0.08) 45%, rgba(14, 10, 22, 0) 75%);
+}
+
+.bg-radial-soft {
+  background: radial-gradient(circle at 50% 60%, rgba(255, 156, 64, 0.15) 0%, rgba(14, 10, 22, 0) 80%);
+}
+
+/* Luxe text rendering - shifted to soft pink & warm candlelit glow and parchment tones */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #ffe3cb 35%, #ffad5a 70%, #d46311 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.2));
+}
+
+.platinum-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #ffdcd1 45%, #fecda3 80%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft warm Text Shimmer Effect - shifted to warm sunset/lanterlight glow */
+.gold-text-shimmer {
+  background: linear-gradient(90deg, #ffdcd1, #ffffff, #fecda3, #ffffff, #ffdcd1);
+  background-size: 200% auto;
+  animation: txtShimmer 6s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes txtShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ambient glow animation */
+@keyframes ambientGlowPulse {
+  0%, 100% { opacity: 0.75; transform: scale(1) translateY(0px); }
+  50% { opacity: 0.95; transform: scale(1.03) translateY(-6px); }
+}
+
+.ambient-glow {
+  animation: ambientGlowPulse 8s ease-in-out infinite;
+}
+
+/* High-end custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0a16;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #ffb066, #ee7d22);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #fff3e3;
+}
+
+/* Glassmorphism custom components */
+.glass-panel {
+  background: rgba(22, 16, 32, 0.6);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(255, 173, 90, 0.16);
+}
+
+.glass-hud {
+  background: rgba(18, 12, 26, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Interactive custom elements */
+.gold-glow-hover {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gold-glow-hover:hover {
+  box-shadow: 0 0 35px rgba(255, 173, 90, 0.25);
+  border-color: rgba(255, 173, 90, 0.45);
+  text-shadow: 0 0 8px rgba(255, 243, 227, 0.6);
+}
+
+/* Cinematic text reveal styles */
+.word-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: top;
+}
+
+/* Custom Global keyframes and utilities */
+@keyframes custom-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+
+@keyframes scale-up {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fade-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-up {
+  animation: scale-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
